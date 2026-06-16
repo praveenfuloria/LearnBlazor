@@ -1,0 +1,64 @@
+﻿@page "/blazorjs"
+@using LearnBlazor.Helper
+
+@inject IJSRuntime _jSRuntime
+
+<h3>Blazor js Component</h3>
+
+<div class="row">
+    <button class="btn btn-secondary" @onclick="onButtonClickShowConfirmationMessage">Test Confirm button</button>
+</div>
+
+<div class="row">
+    @if (ConfirmResult)
+    {
+        <p>Confirmation has been made</p>
+    }
+    else
+    {
+        <p>Pending Confirmation</p>
+    }
+</div>
+<div>
+    <button class="btn btn-success m-2" style="width:200px;" @onclick="ToastrSuccess">Toastr Success</button>
+    <button class="btn btn-danger m-2" style="width:200px;" @onclick="ToastrError">Toastr Error</button>
+</div>
+
+<div>
+    <button class="btn btn-success m-2" style="width:200px;" @onclick="SweetAlertSuccess">Sweet Alert Success</button>
+    <button class="btn btn-danger m-2" style="width:200px;" @onclick="SweetAlertError">Sweet Alert Error</button>
+</div>
+
+@code {
+    public string ConfirmMessage = "Are you sure want to click here?";
+
+    private bool ConfirmResult { get; set; }
+
+    private async Task onButtonClickShowConfirmationMessage()
+    {
+        ConfirmResult = await _jSRuntime.InvokeAsync<bool>("confirm", ConfirmMessage);
+    }
+
+    private async Task ToastrSuccess()
+    {
+        // await _jSRuntime.InvokeVoidAsync("ShowToastr", "success", "Success Notification");
+        await _jSRuntime.ToastrSuccess("Success Notification");
+    }
+    private async Task ToastrError()
+    {
+        //await _jSRuntime.InvokeVoidAsync("ShowToastr", "error", "Error Notification");
+        await _jSRuntime.ToastrError("Error Notification");
+    
+    }
+
+    private async Task SweetAlertSuccess()
+    {
+        // await _jSRuntime.InvokeVoidAsync("ShowToastr", "success", "Success Notification");
+        await _jSRuntime.SweetALertSuccess("Success Notification");
+    }
+    private async Task SweetAlertError()
+    {
+        //await _jSRuntime.InvokeVoidAsync("ShowToastr", "error", "Error Notification");
+        await _jSRuntime.SweetALertError("Error Notification");
+    }
+}

@@ -1,0 +1,23 @@
+﻿
+    @foreach (var item in EventList)
+    {
+        @item
+        <hr />
+    }
+
+@code {
+    public List<string> EventList = new List<string>();
+    protected override void OnInitialized()
+    {
+        EventList.Add("Initialized called for Child");
+    }
+
+    [Parameter]
+
+    public int CountValue { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        EventList.Add("OnParameters called for Child");
+    }
+}

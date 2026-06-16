@@ -1,0 +1,15 @@
+﻿@page "/Test-binding"
+
+
+
+<h3>Test Binding</h3>
+
+<p>Price: @price</p>
+
+<input type="number" step="any"
+       @bind="price"
+       @bind:event="oninput" />
+
+@code {
+    decimal price = 5;
+}

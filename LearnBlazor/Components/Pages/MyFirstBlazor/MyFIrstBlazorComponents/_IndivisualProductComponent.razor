@@ -1,0 +1,54 @@
+﻿<div class="bg-light border col-6" @onclick="(args) => SelectedDiv(args, ProductName)">
+    <h4 class="text-secondary">Product - @ProductId </h4>
+
+    <input type="checkbox" @onchange="FavoriteUpdated" />Add to Favorites<br /><br />
+
+
+    Name - @ProductName
+    <br />
+    Show Property - <input type="checkbox" @bind="(IsActive)" />
+    <br />
+    @if (IsActive)
+    {
+        <br />
+        @foreach (var property in @ProductProperties)
+        {
+            <p>@property.Key - @property.Value</p>
+        }
+    }
+    <br />
+    <_DeleteButtonComponent productId="@ProductId">
+    </_DeleteButtonComponent>
+</div>
+
+@code {
+    [Parameter]
+    public int ProductId { get; set; }
+    [Parameter]
+    public bool IsActive { get; set; }
+
+    [Parameter]
+    public string ProductName { get; set; }
+
+    [Parameter]
+    public IEnumerable<Models.Product_Prop> ProductProperties { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> FavoriteChecked { get; set; }
+
+    [Parameter]
+    public EventCallback<string> onSelectProductChange { get; set; }
+
+    public async Task FavoriteUpdated(ChangeEventArgs args)
+    {
+        await FavoriteChecked.InvokeAsync((bool)(args.Value?? false));
+    }
+
+    public async Task SelectedDiv( MouseEventArgs eventArgs,string productName)
+    {
+        await onSelectProductChange.InvokeAsync(productName);
+    }
+
+
+
+}

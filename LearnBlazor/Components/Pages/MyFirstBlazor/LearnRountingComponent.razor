@@ -1,0 +1,51 @@
+﻿@page "/learnRouting"
+@page "/myfirstblazor/learnRouting"
+@page "/learnRouting/{param1}/{param2}"
+@page "/learnRouting/{param1}"
+@page "/learnRouting/catch-all/{*Pageparameter}"
+
+@inject NavigationManager navigationManager
+
+<h2>Learn Rounting Component</h2>
+
+<div>
+    <br />
+    <h4 class="text-primary"> Param1 : @param1</h4>
+    <br />
+    <h4 class="text-secondary"> Param2 : @param2</h4>
+    <br />
+    <h4 class="text-danger"> Pageparameter : @Pageparameter</h4>
+    <br />
+    <a href="/learnRouting?param1=Learn&param2=Blazor" class="btn btn-primary">Navigate to the query parameter</a
+    <button class="btn btn-danger" @onclick="NavigateQuery">Navigate to the query parameter from button</button>
+    <button class="btn btn-success" @onclick="loadParameter">Load parameter</button>
+    <br />
+    <div class="bg-info" style="height:100px"></div>
+    <h3 id="Textshowwithscroll">main Title</h3>
+    <br />
+
+</div>
+
+@code {
+
+    [Parameter]
+    public string param1 { get; set; }
+    [Parameter]
+    public string param2 { get; set; }
+    [Parameter]
+    public string Pageparameter { get; set; } = string.Empty;
+
+    private void NavigateQuery()
+    {
+        navigationManager.NavigateTo("/learnRouting?param1=Learn&param2=Blazor");
+    }
+
+    public void loadParameter()
+    {
+        var Url = new Uri(navigationManager.Uri);
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(Url.Query);
+        param1 = query["param1"];
+        param2 = query["param2"];
+       // navigationManager.Refresh(forceReload: true);
+    }
+}

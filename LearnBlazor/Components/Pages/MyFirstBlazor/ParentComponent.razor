@@ -1,0 +1,33 @@
+﻿@page "/myfirstblazor/parentComponent"
+
+<h3>ParentComponent</h3>
+
+<CascadingValue Value="@MessageForGrandChild" Name="Message">
+    <CascadingValue Value="@LuckyNumber" Name ="Number">
+        <_childComponent @ref="ChildComp" onButtonClick="ShowMessage" Title="This title is passes as a parameter from parent component">
+        Some Text between the tag from parent component
+    </_childComponent>
+    <br />
+    <br />
+    <p> @messageText</p>
+    <br />
+    <br />
+    </CascadingValue>
+</CascadingValue>
+
+<div class="row">
+    <button class="btn btn-success" style="width:200px;" @onclick="()=>ChildComp.ToastrSuccess()">Toastr Success</button>
+</div>
+
+@code {
+    public string MessageForGrandChild { get; set; } = "This Message Pass from Parent Component to Grand Child Component";
+    private _childComponent ChildComp { get; set; }
+    private string LuckyNumber = "7";
+    private string messageText { get; set; }
+
+    private void ShowMessage()
+    {
+        messageText = "Button inside child component was clicked";
+    }
+
+}
